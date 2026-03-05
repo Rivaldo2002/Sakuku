@@ -19,11 +19,44 @@ Sakuku adalah aplikasi *Single Page Application* (SPA) dasbor dompet digital yan
 * RESTful API Architecture
 
 ---
-
 ## 📊 Entity Relationship Diagram (ERD)
 
-[TEMPATKAN_GAMBAR_ERD_ANDA_DI_SINI]
+Berikut adalah struktur database relasional untuk aplikasi Sakuku:
 
+```mermaid
+erDiagram
+    USERS ||--|| WALLETS : "has one"
+    WALLETS ||--o{ TRANSACTIONS : "has many"
+
+    USERS {
+        bigint id PK
+        string username UK "Unique"
+        string email UK "Unique"
+        string password
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    WALLETS {
+        bigint id PK
+        bigint user_id FK
+        decimal balance "Default: 0"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TRANSACTIONS {
+        bigint id PK
+        bigint wallet_id FK
+        enum type "deposit, withdrawal, transfer"
+        decimal amount
+        string reference_id UK "Unique"
+        text description "Nullable"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+```
 ---
 
 ## 🚀 Langkah-Langkah Menjalankan Project (How to Run)
